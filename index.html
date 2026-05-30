@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="tk">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Umyt & Akjagül — Durmuş Toýy</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400;1,600&family=Lato:wght@300;400&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --green:#2b4a2b;
+  --green2:#3d6b3d;
+  --green3:#7aad7a;
+  --green4:#c1dbb8;
+  --gold:#c4954a;
+  --gold2:#e8d5a0;
+  --gold3:#f5ecd0;
+  --cream:#faf8f2;
+  --white:#ffffff;
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--cream);
+  font-family:'Lato',sans-serif;
+  color:var(--green);
+  overflow-x:hidden;
+  min-height:100vh;
+}
+
+/* ===== ANIMATED LEAVES BG ===== */
+.bg-leaves{
+  position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;
+}
+.bg-leaves svg{position:absolute}
+.bl-tl{top:-10px;left:-10px;width:300px;opacity:.9;animation:sway 8s ease-in-out infinite}
+.bl-tr{top:-10px;right:-10px;width:300px;opacity:.9;transform:scaleX(-1);animation:sway 8s ease-in-out infinite 1s}
+.bl-bl{bottom:-10px;left:-10px;width:260px;opacity:.8;transform:scaleY(-1);animation:sway 9s ease-in-out infinite 2s}
+.bl-br{bottom:-10px;right:-10px;width:260px;opacity:.8;transform:scale(-1,-1);animation:sway 9s ease-in-out infinite .5s}
+@keyframes sway{0%,100%{transform-origin:50% 50%;transform:rotate(0deg)}50%{transform-origin:50% 50%;transform:rotate(1.5deg)}}
+.bl-tr{animation:swayX 8s ease-in-out infinite 1s}
+.bl-br{animation:swayX2 9s ease-in-out infinite .5s}
+@keyframes swayX{0%,100%{transform:scaleX(-1) rotate(0deg)}50%{transform:scaleX(-1) rotate(1.5deg)}}
+@keyframes swayX2{0%,100%{transform:scale(-1,-1) rotate(0deg)}50%{transform:scale(-1,-1) rotate(1.5deg)}}
+
+/* ===== DIAMOND GRID WATERMARK ===== */
+.watermark{
+  position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    repeating-linear-gradient(45deg,rgba(43,74,43,.04) 0 1px,transparent 0 32px),
+    repeating-linear-gradient(-45deg,rgba(43,74,43,.04) 0 1px,transparent 0 32px);
+}
+
+/* ===== MAIN WRAPPER ===== */
+.wrapper{
+  position:relative;z-index:1;
+  max-width:600px;margin:0 auto;
+  padding:0 20px;
+}
+
+/* ===== SECTION 1 — HERO ===== */
+.hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:100px 0 60px;
+}
+
+/* Doves */
+.doves-wrap{margin-bottom:24px;opacity:0;animation:fadeDown .9s .2s ease forwards}
+.doves-wrap svg{width:160px;height:auto}
+
+/* Names */
+.name-block{opacity:0;animation:fadeUp 1s .5s ease forwards}
+.name-main{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;font-weight:300;
+  font-size:clamp(3.5rem,13vw,6rem);
+  color:var(--green);line-height:1.05;
+  letter-spacing:.02em;
+}
+.amp{
+  display:block;
+  font-family:'Cormorant Garamond',serif;
+  font-style:normal;font-weight:300;
+  font-size:clamp(2rem,6vw,3rem);
+  color:var(--gold);
+  margin:6px 0;
+}
+
+/* Gold divider */
+.gold-line{
+  display:flex;align-items:center;gap:12px;
+  margin:28px auto;width:260px;
+  opacity:0;animation:fadeUp .9s .7s ease forwards;
+}
+.gold-line span{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.gold-line em{color:var(--gold);font-size:1rem;font-style:normal}
+
+/* Invite text */
+.greeting{
+  font-family:'Lato',sans-serif;
+  font-weight:400;letter-spacing:.12em;text-transform:uppercase;
+  font-size:clamp(.85rem,2.5vw,1rem);
+  color:var(--green2);
+  margin-bottom:14px;
+  opacity:0;animation:fadeUp .9s .85s ease forwards;
+}
+.invite{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1rem,3vw,1.2rem);
+  line-height:1.8;letter-spacing:.04em;
+  color:var(--green2);
+  text-transform:uppercase;
+  opacity:0;animation:fadeUp .9s 1s ease forwards;
+}
+
+/* Scroll hint */
+.scroll-hint{
+  margin-top:48px;
+  opacity:0;animation:fadeUp .9s 1.4s ease forwards;
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  color:var(--gold);font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;
+}
+.scroll-hint .arrow{
+  width:1px;height:40px;background:linear-gradient(to bottom,var(--gold),transparent);
+  animation:scrollArrow 2s ease-in-out infinite;
+}
+@keyframes scrollArrow{0%,100%{transform:scaleY(1);opacity:.8}50%{transform:scaleY(.6);opacity:.4}}
+
+/* ===== SECTION 2 — DATE & VENUE ===== */
+.date-section{
+  padding:80px 0 80px;
+  display:flex;flex-direction:column;align-items:center;
+}
+
+.section-ornament{
+  display:flex;align-items:center;gap:16px;
+  width:100%;max-width:400px;
+  margin-bottom:50px;
+  opacity:0;
+  transition:opacity .8s,transform .8s;transform:translateY(24px);
+}
+.section-ornament.show{opacity:1;transform:translateY(0)}
+.section-ornament .line{flex:1;height:.5px;background:var(--gold)}
+.section-ornament .icon{color:var(--gold);font-size:1.2rem}
+
+/* Envelope card */
+.date-card{
+  background:var(--white);
+  border:1px solid var(--gold2);
+  border-radius:2px;
+  width:100%;max-width:440px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+  box-shadow:
+    0 0 0 6px rgba(196,149,74,.06),
+    0 8px 40px rgba(43,74,43,.1);
+  opacity:0;transform:translateY(30px);
+  transition:opacity 1s,transform 1s;
+}
+.date-card.show{opacity:1;transform:translateY(0)}
+
+/* Top floral band on card */
+.card-flora{
+  width:100%;background:linear-gradient(to bottom,rgba(193,219,184,.35),transparent);
+  padding:18px 24px 0;
+  display:flex;justify-content:center;
+}
+.card-flora svg{width:100%;max-width:360px;height:70px}
+
+.card-body{padding:28px 32px 36px}
+
+.date-big{
+  font-family:'Cormorant Garamond',serif;
+  font-weight:300;
+  font-size:clamp(3rem,12vw,4.8rem);
+  color:var(--green);letter-spacing:.12em;
+  line-height:1;
+}
+.date-big span{color:var(--gold)}
+.date-sub{
+  font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--green3);margin-top:6px;
+}
+
+.card-divider{
+  width:80px;height:.5px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  margin:22px auto;
+}
+
+.venue-name{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;font-size:clamp(1.8rem,6vw,2.6rem);
+  color:var(--green);margin-bottom:8px;
+}
+.venue-detail{
+  font-size:.9rem;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--green2);line-height:1.7;
+}
+.time-badge{
+  display:inline-block;
+  margin-top:18px;
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.8rem;font-weight:300;
+  color:var(--gold);
+  letter-spacing:.25em;
+  border-top:.5px solid var(--gold2);
+  border-bottom:.5px solid var(--gold2);
+  padding:8px 28px;
+}
+
+/* Bottom floral band on card */
+.card-flora-bottom{
+  width:100%;background:linear-gradient(to top,rgba(193,219,184,.35),transparent);
+  padding:0 24px 18px;
+  display:flex;justify-content:center;
+}
+.card-flora-bottom svg{width:100%;max-width:360px;height:60px}
+
+/* ===== COUNTDOWN ===== */
+.countdown-wrap{
+  margin-top:44px;width:100%;
+  opacity:0;transform:translateY(20px);
+  transition:opacity .9s .2s,transform .9s .2s;
+}
+.countdown-wrap.show{opacity:1;transform:translateY(0)}
+.countdown{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:12px;max-width:400px;margin:0 auto;
+}
+.cd{
+  background:var(--white);
+  border:.5px solid var(--gold2);
+  border-radius:2px;
+  padding:14px 6px 12px;
+  text-align:center;
+}
+.cd-n{
+  font-family:'Cormorant Garamond',serif;
+  font-weight:300;font-size:2.2rem;
+  color:var(--green);line-height:1;
+}
+.cd-l{
+  font-size:.62rem;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--green3);
+  margin-top:5px;
+}
+
+/* ===== SECTION 3 — FOOTER ===== */
+.footer-sec{
+  padding:60px 0 80px;
+  text-align:center;
+  position:relative;
+}
+.footer-flora{
+  margin-bottom:36px;
+  opacity:0;transform:translateY(20px);
+  transition:opacity .9s,transform .9s;
+}
+.footer-flora.show{opacity:1;transform:translateY(0)}
+.footer-flora svg{width:100%;max-width:500px}
+
+.footer-text{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:clamp(1.4rem,5vw,2rem);
+  color:var(--green);line-height:1.7;
+  opacity:0;transform:translateY(20px);
+  transition:opacity .9s .2s,transform .9s .2s;
+}
+.footer-text.show{opacity:1;transform:translateY(0)}
+
+.hearts{color:var(--gold);font-size:1.4rem;margin-top:24px;letter-spacing:.5em;
+  opacity:0;transition:opacity .9s .4s;
+}
+.hearts.show{opacity:1}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeDown{to{opacity:1;transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:440px){
+  .card-body{padding:20px 18px 28px}
+  .wrapper{padding:0 12px}
+}
+</style>
+</head>
+<body>
+
+<!-- Background decoration -->
+<div class="bg-leaves">
+  <!-- TOP-LEFT -->
+  <svg class="bl-tl" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M-10 180 Q30 140 50 100 Q70 60 40 20" stroke="#4a7a4a" stroke-width="1.5" fill="none" opacity=".5"/>
+    <path d="M-10 220 Q40 180 80 130 Q110 90 90 40" stroke="#4a7a4a" stroke-width="1.2" fill="none" opacity=".4"/>
+    <path d="M30 250 Q70 200 120 160 Q160 120 150 60" stroke="#6a9a6a" stroke-width="1" fill="none" opacity=".35"/>
+    <!-- leaves -->
+    <ellipse cx="48" cy="98" rx="22" ry="10" fill="#7aad7a" opacity=".55" transform="rotate(-40 48 98)"/>
+    <ellipse cx="72" cy="72" rx="26" ry="11" fill="#5a9a5a" opacity=".45" transform="rotate(-20 72 72)"/>
+    <ellipse cx="38" cy="55" rx="18" ry="8" fill="#9dc89d" opacity=".5" transform="rotate(-55 38 55)"/>
+    <ellipse cx="100" cy="105" rx="30" ry="12" fill="#7aad7a" opacity=".4" transform="rotate(-10 100 105)"/>
+    <ellipse cx="55" cy="135" rx="24" ry="10" fill="#5a9a5a" opacity=".45" transform="rotate(-65 55 135)"/>
+    <ellipse cx="15" cy="155" rx="20" ry="8" fill="#9dc89d" opacity=".4" transform="rotate(-80 15 155)"/>
+    <ellipse cx="130" cy="70" rx="28" ry="11" fill="#7aad7a" opacity=".35" transform="rotate(5 130 70)"/>
+    <ellipse cx="90" cy="45" rx="20" ry="9" fill="#5a9a5a" opacity=".4" transform="rotate(-30 90 45)"/>
+    <!-- white flowers -->
+    <g opacity=".85">
+      <circle cx="60" cy="30" r="12" fill="white" opacity=".8"/>
+      <circle cx="60" cy="30" r="6" fill="#f5ecd0"/>
+      <circle cx="60" cy="18" r="5" fill="white" opacity=".7"/>
+      <circle cx="72" cy="38" r="5" fill="white" opacity=".7"/>
+      <circle cx="48" cy="38" r="5" fill="white" opacity=".7"/>
+      <circle cx="48" cy="22" r="5" fill="white" opacity=".7"/>
+      <circle cx="72" cy="22" r="5" fill="white" opacity=".7"/>
+    </g>
+    <g opacity=".7" transform="translate(120,110)">
+      <circle cx="0" cy="0" r="9" fill="white" opacity=".8"/>
+      <circle cx="0" cy="0" r="4" fill="#f5ecd0"/>
+      <circle cx="0" cy="-9" r="4" fill="white" opacity=".65"/>
+      <circle cx="9" cy="0" r="4" fill="white" opacity=".65"/>
+      <circle cx="-9" cy="0" r="4" fill="white" opacity=".65"/>
+      <circle cx="0" cy="9" r="4" fill="white" opacity=".65"/>
+    </g>
+    <!-- leaf veins -->
+    <line x1="48" y1="92" x2="48" y2="104" stroke="white" stroke-width=".6" opacity=".5"/>
+    <line x1="72" y1="65" x2="72" y2="79" stroke="white" stroke-width=".6" opacity=".5"/>
+  </svg>
+
+  <!-- TOP-RIGHT (mirror x) -->
+  <svg class="bl-tr" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M-10 180 Q30 140 50 100 Q70 60 40 20" stroke="#4a7a4a" stroke-width="1.5" fill="none" opacity=".5"/>
+    <path d="M-10 220 Q40 180 80 130 Q110 90 90 40" stroke="#4a7a4a" stroke-width="1.2" fill="none" opacity=".4"/>
+    <ellipse cx="48" cy="98" rx="22" ry="10" fill="#7aad7a" opacity=".55" transform="rotate(-40 48 98)"/>
+    <ellipse cx="72" cy="72" rx="26" ry="11" fill="#5a9a5a" opacity=".45" transform="rotate(-20 72 72)"/>
+    <ellipse cx="38" cy="55" rx="18" ry="8" fill="#9dc89d" opacity=".5" transform="rotate(-55 38 55)"/>
+    <ellipse cx="100" cy="105" rx="30" ry="12" fill="#7aad7a" opacity=".4" transform="rotate(-10 100 105)"/>
+    <ellipse cx="55" cy="135" rx="24" ry="10" fill="#5a9a5a" opacity=".45" transform="rotate(-65 55 135)"/>
+    <ellipse cx="15" cy="155" rx="20" ry="8" fill="#9dc89d" opacity=".4" transform="rotate(-80 15 155)"/>
+    <ellipse cx="130" cy="70" rx="28" ry="11" fill="#7aad7a" opacity=".35" transform="rotate(5 130 70)"/>
+    <ellipse cx="90" cy="45" rx="20" ry="9" fill="#5a9a5a" opacity=".4" transform="rotate(-30 90 45)"/>
+    <g opacity=".85">
+      <circle cx="60" cy="30" r="12" fill="white" opacity=".8"/>
+      <circle cx="60" cy="30" r="6" fill="#f5ecd0"/>
+      <circle cx="60" cy="18" r="5" fill="white" opacity=".7"/>
+      <circle cx="72" cy="38" r="5" fill="white" opacity=".7"/>
+      <circle cx="48" cy="38" r="5" fill="white" opacity=".7"/>
+      <circle cx="48" cy="22" r="5" fill="white" opacity=".7"/>
+      <circle cx="72" cy="22" r="5" fill="white" opacity=".7"/>
+    </g>
+    <g opacity=".7" transform="translate(120,110)">
+      <circle cx="0" cy="0" r="9" fill="white" opacity=".8"/>
+      <circle cx="0" cy="0" r="4" fill="#f5ecd0"/>
+      <circle cx="0" cy="-9" r="4" fill="white" opacity=".65"/>
+      <circle cx="9" cy="0" r="4" fill="white" opacity=".65"/>
+      <circle cx="-9" cy="0" r="4" fill="white" opacity=".65"/>
+      <circle cx="0" cy="9" r="4" fill="white" opacity=".65"/>
+    </g>
+  </svg>
+
+  <!-- BOTTOM-LEFT -->
+  <svg class="bl-bl" viewBox="0 0 260 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M-5 60 Q40 90 70 130 Q95 160 80 200" stroke="#4a7a4a" stroke-width="1.3" fill="none" opacity=".45"/>
+    <path d="M30 20 Q60 60 100 100 Q130 130 120 180" stroke="#6a9a6a" stroke-width="1" fill="none" opacity=".35"/>
+    <ellipse cx="52" cy="110" rx="22" ry="9" fill="#7aad7a" opacity=".5" transform="rotate(30 52 110)"/>
+    <ellipse cx="80" cy="145" rx="26" ry="10" fill="#5a9a5a" opacity=".4" transform="rotate(15 80 145)"/>
+    <ellipse cx="30" cy="80" rx="18" ry="8" fill="#9dc89d" opacity=".45" transform="rotate(50 30 80)"/>
+    <ellipse cx="110" cy="110" rx="24" ry="10" fill="#7aad7a" opacity=".4" transform="rotate(5 110 110)"/>
+    <ellipse cx="60" cy="65" rx="20" ry="8" fill="#5a9a5a" opacity=".4" transform="rotate(40 60 65)"/>
+    <g opacity=".7" transform="translate(95,65)">
+      <circle cx="0" cy="0" r="10" fill="white" opacity=".75"/>
+      <circle cx="0" cy="0" r="5" fill="#f5ecd0"/>
+      <circle cx="0" cy="-10" r="4.5" fill="white" opacity=".6"/>
+      <circle cx="10" cy="0" r="4.5" fill="white" opacity=".6"/>
+      <circle cx="-10" cy="0" r="4.5" fill="white" opacity=".6"/>
+      <circle cx="0" cy="10" r="4.5" fill="white" opacity=".6"/>
+    </g>
+  </svg>
+
+  <!-- BOTTOM-RIGHT -->
+  <svg class="bl-br" viewBox="0 0 260 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M-5 60 Q40 90 70 130 Q95 160 80 200" stroke="#4a7a4a" stroke-width="1.3" fill="none" opacity=".45"/>
+    <path d="M30 20 Q60 60 100 100 Q130 130 120 180" stroke="#6a9a6a" stroke-width="1" fill="none" opacity=".35"/>
+    <ellipse cx="52" cy="110" rx="22" ry="9" fill="#7aad7a" opacity=".5" transform="rotate(30 52 110)"/>
+    <ellipse cx="80" cy="145" rx="26" ry="10" fill="#5a9a5a" opacity=".4" transform="rotate(15 80 145)"/>
+    <ellipse cx="30" cy="80" rx="18" ry="8" fill="#9dc89d" opacity=".45" transform="rotate(50 30 80)"/>
+    <ellipse cx="110" cy="110" rx="24" ry="10" fill="#7aad7a" opacity=".4" transform="rotate(5 110 110)"/>
+    <ellipse cx="60" cy="65" rx="20" ry="8" fill="#5a9a5a" opacity=".4" transform="rotate(40 60 65)"/>
+    <g opacity=".7" transform="translate(95,65)">
+      <circle cx="0" cy="0" r="10" fill="white" opacity=".75"/>
+      <circle cx="0" cy="0" r="5" fill="#f5ecd0"/>
+      <circle cx="0" cy="-10" r="4.5" fill="white" opacity=".6"/>
+      <circle cx="10" cy="0" r="4.5" fill="white" opacity=".6"/>
+      <circle cx="-10" cy="0" r="4.5" fill="white" opacity=".6"/>
+      <circle cx="0" cy="10" r="4.5" fill="white" opacity=".6"/>
+    </g>
+  </svg>
+</div>
+<div class="watermark"></div>
+
+<!-- ===== CONTENT ===== -->
+<div class="wrapper">
+
+  <!-- HERO -->
+  <section class="hero">
+    <!-- Doves -->
+    <div class="doves-wrap">
+      <svg viewBox="0 0 280 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- left dove -->
+        <path d="M72 65 Q62 57 53 50 Q42 43 35 46 Q44 48 48 56 Q38 52 30 57 Q40 56 46 63 Q37 63 32 70 Q42 66 52 68 Q49 76 54 81 Q57 73 65 70 Z" fill="none" stroke="#c4954a" stroke-width="1.6" stroke-linejoin="round"/>
+        <!-- left wing detail -->
+        <path d="M65 70 Q70 62 75 58" stroke="#c4954a" stroke-width="1" fill="none" opacity=".6"/>
+        <!-- ribbon / rings connector -->
+        <path d="M76 68 Q100 86 118 88 Q136 90 140 88 Q144 86 162 68" stroke="#c4954a" stroke-width="1.2" fill="none" stroke-dasharray="3 2.5"/>
+        <!-- rings -->
+        <circle cx="128" cy="91" r="8" fill="none" stroke="#c4954a" stroke-width="1.5"/>
+        <circle cx="152" cy="91" r="8" fill="none" stroke="#c4954a" stroke-width="1.5"/>
+        <line x1="136" y1="91" x2="144" y2="91" stroke="#c4954a" stroke-width="1.2"/>
+        <!-- right dove (mirror) -->
+        <path d="M208 65 Q218 57 227 50 Q238 43 245 46 Q236 48 232 56 Q242 52 250 57 Q240 56 234 63 Q243 63 248 70 Q238 66 228 68 Q231 76 226 81 Q223 73 215 70 Z" fill="none" stroke="#c4954a" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M215 70 Q210 62 205 58" stroke="#c4954a" stroke-width="1" fill="none" opacity=".6"/>
+        <!-- decorative dots -->
+        <circle cx="140" cy="30" r="2" fill="#c4954a" opacity=".4"/>
+        <circle cx="155" cy="22" r="1.5" fill="#c4954a" opacity=".3"/>
+        <circle cx="125" cy="22" r="1.5" fill="#c4954a" opacity=".3"/>
+        <circle cx="140" cy="16" r="1.2" fill="#c4954a" opacity=".25"/>
+      </svg>
+    </div>
+
+    <!-- Names -->
+    <div class="name-block">
+      <div class="name-main">Umyt</div>
+      <div class="amp">&amp;</div>
+      <div class="name-main">Akjagül</div>
+    </div>
+
+    <!-- Divider -->
+    <div class="gold-line">
+      <span></span>
+      <em>✦</em>
+      <span></span>
+    </div>
+
+    <!-- Text -->
+    <p class="greeting">Gadyrly Myhmanymyz!</p>
+    <p class="invite">
+      Biz sizi iň bagtly günümiz bolan<br>
+      durmuş toýumyzyň gadyrly myhmany<br>
+      bolup gatnaşmagyňyza çagyrýarys!
+    </p>
+
+    <!-- Scroll hint -->
+    <div class="scroll-hint">
+      <div class="arrow"></div>
+    </div>
+  </section>
+
+  <!-- DATE & VENUE -->
+  <section class="date-section">
+    <div class="section-ornament" id="orn1">
+      <div class="line"></div>
+      <div class="icon">✦</div>
+      <div class="line"></div>
+    </div>
+
+    <div class="date-card" id="card1">
+      <!-- Top floral strip -->
+      <div class="card-flora">
+        <svg viewBox="0 0 360 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- stems -->
+          <path d="M0 65 Q60 40 120 30 Q180 18 240 30 Q300 40 360 65" stroke="#7aad7a" stroke-width="1" fill="none" opacity=".6"/>
+          <!-- left leaves -->
+          <ellipse cx="30" cy="45" rx="20" ry="8" fill="#7aad7a" opacity=".6" transform="rotate(-30 30 45)"/>
+          <ellipse cx="65" cy="32" rx="22" ry="9" fill="#5a9a5a" opacity=".5" transform="rotate(-15 65 32)"/>
+          <ellipse cx="10" cy="55" rx="16" ry="7" fill="#9dc89d" opacity=".55" transform="rotate(-45 10 55)"/>
+          <!-- right leaves -->
+          <ellipse cx="330" cy="45" rx="20" ry="8" fill="#7aad7a" opacity=".6" transform="rotate(30 330 45)"/>
+          <ellipse cx="295" cy="32" rx="22" ry="9" fill="#5a9a5a" opacity=".5" transform="rotate(15 295 32)"/>
+          <ellipse cx="350" cy="55" rx="16" ry="7" fill="#9dc89d" opacity=".55" transform="rotate(45 350 55)"/>
+          <!-- center left leaves -->
+          <ellipse cx="105" cy="28" rx="18" ry="7" fill="#7aad7a" opacity=".45" transform="rotate(-5 105 28)"/>
+          <ellipse cx="145" cy="22" rx="20" ry="8" fill="#5a9a5a" opacity=".4" transform="rotate(10 145 22)"/>
+          <!-- center right leaves -->
+          <ellipse cx="255" cy="28" rx="18" ry="7" fill="#7aad7a" opacity=".45" transform="rotate(5 255 28)"/>
+          <ellipse cx="215" cy="22" rx="20" ry="8" fill="#5a9a5a" opacity=".4" transform="rotate(-10 215 22)"/>
+          <!-- flowers left -->
+          <g transform="translate(40,16)">
+            <circle cx="0" cy="0" r="9" fill="white" opacity=".9"/>
+            <circle cx="0" cy="-9" r="5" fill="white" opacity=".75"/>
+            <circle cx="9" cy="0" r="5" fill="white" opacity=".75"/>
+            <circle cx="-9" cy="0" r="5" fill="white" opacity=".75"/>
+            <circle cx="0" cy="9" r="5" fill="white" opacity=".75"/>
+            <circle cx="0" cy="0" r="4" fill="#f5ecd0"/>
+          </g>
+          <!-- flowers right -->
+          <g transform="translate(320,16)">
+            <circle cx="0" cy="0" r="9" fill="white" opacity=".9"/>
+            <circle cx="0" cy="-9" r="5" fill="white" opacity=".75"/>
+            <circle cx="9" cy="0" r="5" fill="white" opacity=".75"/>
+            <circle cx="-9" cy="0" r="5" fill="white" opacity=".75"/>
+            <circle cx="0" cy="9" r="5" fill="white" opacity=".75"/>
+            <circle cx="0" cy="0" r="4" fill="#f5ecd0"/>
+          </g>
+          <!-- small flowers -->
+          <g transform="translate(180,15)">
+            <circle cx="0" cy="0" r="7" fill="white" opacity=".85"/>
+            <circle cx="0" cy="-7" r="4" fill="white" opacity=".7"/>
+            <circle cx="7" cy="0" r="4" fill="white" opacity=".7"/>
+            <circle cx="-7" cy="0" r="4" fill="white" opacity=".7"/>
+            <circle cx="0" cy="7" r="4" fill="white" opacity=".7"/>
+            <circle cx="0" cy="0" r="3" fill="#f5ecd0"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="card-body">
+        <div class="date-big">12<span> | </span>07<span> | </span>2026</div>
+        <div class="date-sub">Toý Güni</div>
+        <div class="card-divider"></div>
+        <div class="venue-name">"Alkyş"</div>
+        <div class="venue-detail">Toý Mekany · Kiçi Zaly</div>
+        <div class="time-badge">18 : 00</div>
+      </div>
+
+      <!-- Bottom floral strip -->
+      <div class="card-flora-bottom">
+        <svg viewBox="0 0 360 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0 5 Q60 30 120 38 Q180 48 240 38 Q300 28 360 5" stroke="#7aad7a" stroke-width="1" fill="none" opacity=".6"/>
+          <ellipse cx="25" cy="20" rx="18" ry="7" fill="#7aad7a" opacity=".55" transform="rotate(30 25 20)"/>
+          <ellipse cx="55" cy="35" rx="20" ry="8" fill="#5a9a5a" opacity=".45" transform="rotate(15 55 35)"/>
+          <ellipse cx="335" cy="20" rx="18" ry="7" fill="#7aad7a" opacity=".55" transform="rotate(-30 335 20)"/>
+          <ellipse cx="305" cy="35" rx="20" ry="8" fill="#5a9a5a" opacity=".45" transform="rotate(-15 305 35)"/>
+          <ellipse cx="110" cy="40" rx="16" ry="6" fill="#9dc89d" opacity=".4" transform="rotate(5 110 40)"/>
+          <ellipse cx="250" cy="40" rx="16" ry="6" fill="#9dc89d" opacity=".4" transform="rotate(-5 250 40)"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Countdown -->
+    <div class="countdown-wrap" id="ctdown">
+      <div class="countdown">
+        <div class="cd"><div class="cd-n" id="d">—</div><div class="cd-l">Gün</div></div>
+        <div class="cd"><div class="cd-n" id="h">—</div><div class="cd-l">Sagat</div></div>
+        <div class="cd"><div class="cd-n" id="m">—</div><div class="cd-l">Minut</div></div>
+        <div class="cd"><div class="cd-n" id="s">—</div><div class="cd-l">Sekunt</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <section class="footer-sec">
+    <!-- Full-width floral banner -->
+    <div class="footer-flora" id="fflora">
+      <svg viewBox="0 0 560 90" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:560px">
+        <!-- main stems -->
+        <path d="M0 80 Q70 50 140 35 Q210 18 280 20 Q350 18 420 35 Q490 50 560 80" stroke="#7aad7a" stroke-width="1.2" fill="none" opacity=".55"/>
+        <path d="M0 88 Q80 65 160 50 Q220 38 280 36 Q340 38 400 50 Q480 65 560 88" stroke="#5a9a5a" stroke-width=".8" fill="none" opacity=".4"/>
+        <!-- left side leaves -->
+        <ellipse cx="20" cy="72" rx="22" ry="9" fill="#7aad7a" opacity=".6" transform="rotate(-40 20 72)"/>
+        <ellipse cx="55" cy="52" rx="28" ry="11" fill="#5a9a5a" opacity=".5" transform="rotate(-25 55 52)"/>
+        <ellipse cx="5" cy="50" rx="18" ry="7" fill="#9dc89d" opacity=".5" transform="rotate(-60 5 50)"/>
+        <ellipse cx="90" cy="38" rx="26" ry="10" fill="#7aad7a" opacity=".45" transform="rotate(-10 90 38)"/>
+        <ellipse cx="35" cy="36" rx="20" ry="8" fill="#5a9a5a" opacity=".4" transform="rotate(-45 35 36)"/>
+        <ellipse cx="130" cy="32" rx="24" ry="9" fill="#9dc89d" opacity=".4" transform="rotate(-5 130 32)"/>
+        <ellipse cx="165" cy="30" rx="22" ry="8" fill="#7aad7a" opacity=".38" transform="rotate(5 165 30)"/>
+        <!-- right side leaves (mirror) -->
+        <ellipse cx="540" cy="72" rx="22" ry="9" fill="#7aad7a" opacity=".6" transform="rotate(40 540 72)"/>
+        <ellipse cx="505" cy="52" rx="28" ry="11" fill="#5a9a5a" opacity=".5" transform="rotate(25 505 52)"/>
+        <ellipse cx="555" cy="50" rx="18" ry="7" fill="#9dc89d" opacity=".5" transform="rotate(60 555 50)"/>
+        <ellipse cx="470" cy="38" rx="26" ry="10" fill="#7aad7a" opacity=".45" transform="rotate(10 470 38)"/>
+        <ellipse cx="525" cy="36" rx="20" ry="8" fill="#5a9a5a" opacity=".4" transform="rotate(45 525 36)"/>
+        <ellipse cx="430" cy="32" rx="24" ry="9" fill="#9dc89d" opacity=".4" transform="rotate(5 430 32)"/>
+        <ellipse cx="395" cy="30" rx="22" ry="8" fill="#7aad7a" opacity=".38" transform="rotate(-5 395 30)"/>
+        <!-- flowers left -->
+        <g transform="translate(70,20)">
+          <circle cx="0" cy="0" r="11" fill="white" opacity=".9"/>
+          <circle cx="0" cy="-11" r="6" fill="white" opacity=".7"/>
+          <circle cx="11" cy="0" r="6" fill="white" opacity=".7"/>
+          <circle cx="-11" cy="0" r="6" fill="white" opacity=".7"/>
+          <circle cx="0" cy="11" r="6" fill="white" opacity=".7"/>
+          <circle cx="7.8" cy="-7.8" r="5" fill="white" opacity=".6"/>
+          <circle cx="-7.8" cy="-7.8" r="5" fill="white" opacity=".6"/>
+          <circle cx="7.8" cy="7.8" r="5" fill="white" opacity=".6"/>
+          <circle cx="-7.8" cy="7.8" r="5" fill="white" opacity=".6"/>
+          <circle cx="0" cy="0" r="5" fill="#f5ecd0"/>
+        </g>
+        <!-- flowers right -->
+        <g transform="translate(490,20)">
+          <circle cx="0" cy="0" r="11" fill="white" opacity=".9"/>
+          <circle cx="0" cy="-11" r="6" fill="white" opacity=".7"/>
+          <circle cx="11" cy="0" r="6" fill="white" opacity=".7"/>
+          <circle cx="-11" cy="0" r="6" fill="white" opacity=".7"/>
+          <circle cx="0" cy="11" r="6" fill="white" opacity=".7"/>
+          <circle cx="7.8" cy="-7.8" r="5" fill="white" opacity=".6"/>
+          <circle cx="-7.8" cy="-7.8" r="5" fill="white" opacity=".6"/>
+          <circle cx="7.8" cy="7.8" r="5" fill="white" opacity=".6"/>
+          <circle cx="-7.8" cy="7.8" r="5" fill="white" opacity=".6"/>
+          <circle cx="0" cy="0" r="5" fill="#f5ecd0"/>
+        </g>
+        <!-- center small flowers -->
+        <g transform="translate(200,25)">
+          <circle cx="0" cy="0" r="8" fill="white" opacity=".8"/>
+          <circle cx="0" cy="-8" r="4.5" fill="white" opacity=".65"/>
+          <circle cx="8" cy="0" r="4.5" fill="white" opacity=".65"/>
+          <circle cx="-8" cy="0" r="4.5" fill="white" opacity=".65"/>
+          <circle cx="0" cy="8" r="4.5" fill="white" opacity=".65"/>
+          <circle cx="0" cy="0" r="3.5" fill="#f5ecd0"/>
+        </g>
+        <g transform="translate(360,25)">
+          <circle cx="0" cy="0" r="8" fill="white" opacity=".8"/>
+          <circle cx="0" cy="-8" r="4.5" fill="white" opacity=".65"/>
+          <circle cx="8" cy="0" r="4.5" fill="white" opacity=".65"/>
+          <circle cx="-8" cy="0" r="4.5" fill="white" opacity=".65"/>
+          <circle cx="0" cy="8" r="4.5" fill="white" opacity=".65"/>
+          <circle cx="0" cy="0" r="3.5" fill="#f5ecd0"/>
+        </g>
+        <!-- gold divider line -->
+        <line x1="120" y1="85" x2="440" y2="85" stroke="#c4954a" stroke-width=".8" opacity=".5"/>
+        <circle cx="280" cy="85" r="3" fill="#c4954a" opacity=".6"/>
+        <circle cx="260" cy="85" r="1.5" fill="#c4954a" opacity=".4"/>
+        <circle cx="300" cy="85" r="1.5" fill="#c4954a" opacity=".4"/>
+      </svg>
+    </div>
+
+    <p class="footer-text" id="ftxt">
+      Hormatlamak bilen<br>
+      <em>Hojamuhammedowlaryň maşgalasy!</em>
+    </p>
+    <div class="hearts" id="fhearts">♡ &nbsp; ♡ &nbsp; ♡</div>
+  </section>
+
+</div><!-- /wrapper -->
+
+<script>
+// Countdown
+const target = new Date('2026-07-12T18:00:00');
+function tick(){
+  const now = new Date(), diff = target - now;
+  if(diff<=0){
+    document.getElementById('d').textContent='0';
+    document.getElementById('h').textContent='0';
+    document.getElementById('m').textContent='0';
+    document.getElementById('s').textContent='0';
+    return;
+  }
+  const pad=n=>String(n).padStart(2,'0');
+  document.getElementById('d').textContent=pad(Math.floor(diff/86400000));
+  document.getElementById('h').textContent=pad(Math.floor(diff%86400000/3600000));
+  document.getElementById('m').textContent=pad(Math.floor(diff%3600000/60000));
+  document.getElementById('s').textContent=pad(Math.floor(diff%60000/1000));
+}
+tick(); setInterval(tick,1000);
+
+// Scroll reveal
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('show'); });
+},{threshold:.15});
+['orn1','card1','ctdown','fflora','ftxt','fhearts'].forEach(id=>{
+  const el=document.getElementById(id);
+  if(el) io.observe(el);
+});
+</script>
+</body>
+</html>
